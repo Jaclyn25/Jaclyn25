@@ -85,20 +85,26 @@ test('collectLanguages rejects tokens belonging to another user', async () => {
   await assert.rejects(collectLanguages(async () => data, 'Jaclyn25', now), /profile owner/);
 });
 
-test('renderTopLangs renders all languages including >5 and escapes XML characters', () => {
+test('renderTopLangs caps at top 10 languages with fixed 186px height and escapes XML', () => {
   const langs = [
     { name: 'C#', color: '#178600', size: 500, percent: 50 },
     { name: 'TypeScript', color: '#3178c6', size: 200, percent: 20 },
     { name: 'HTML', color: '#e34c26', size: 100, percent: 10 },
     { name: 'CSS', color: '#563d7c', size: 80, percent: 8 },
     { name: 'JavaScript', color: '#f1e05a', size: 60, percent: 6 },
-    { name: 'Dart', color: '#00B4AB', size: 59, percent: 5.9 },
+    { name: 'Dart', color: '#00B4AB', size: 30, percent: 3 },
+    { name: 'Python', color: '#3572A5', size: 15, percent: 1.5 },
+    { name: 'PHP', color: '#4F5D95', size: 10, percent: 1 },
+    { name: 'SCSS', color: '#c6538c', size: 3, percent: 0.3 },
     { name: 'A&B', color: '#858585', size: 1, percent: 0.02 },
+    { name: 'Procfile', color: '#3B2F63', size: 1, percent: 0.01 },
   ];
   const svg = renderTopLangs({ totalSize: 1000, languages: langs });
+  assert.match(svg, /height="186"/);
   assert.match(svg, /Most Used Languages/);
-  assert.match(svg, /Dart 5\.9%/);
+  assert.match(svg, /Dart 3\.0%/);
   assert.match(svg, /A&amp;B &lt;0\.1%/);
+  assert.doesNotMatch(svg, /Procfile/);
 });
 
 test('top-langs handler caches successful SVG and never leaks errors on failure', async () => {
