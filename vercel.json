@@ -3,6 +3,9 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
-  "functions": { "api/stats.js": { "maxDuration": 60 } },
+  "functions": {
+    "api/stats.js": { "maxDuration": 60 },
+    "api/top-langs.js": { "maxDuration": 60 }
+  },
   "rewrites": [{ "source": "/", "destination": "/api/stats" }]
 }
